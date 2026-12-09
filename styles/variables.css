@@ -1,1 +1,68 @@
-/* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+:root {
+  /* Layout */
+
+  /*
+    Используется линейная интерполяция размеров через clamp().
+    Подробнее: https://css-tricks.com/snippets/css/fluid-typography/
+  */
+
+  --inline-size-container: clamp(
+    375px,
+    calc(375px + (700 - 375) * ((100vw - 375px) / (1440 - 375))),
+    700px
+  );
+
+  --padding-block-header: clamp(
+    120px,
+    calc(120px + (130 - 120) * ((100vw - 375px) / (1440 - 375))),
+    130px
+  );
+
+  --inline-size-button-save-memory: clamp(
+    306px,
+    calc(306px + (335 - 306) * ((100vw - 375px) / (1440 - 375))),
+    335px
+  );
+
+  --size-button-icon: clamp(
+    21px,
+    calc(28px + (21 - 28) * ((100vw - 375px) / (1440 - 375))),
+    28px
+  );
+
+  --inline-size-modal: clamp(
+    341px,
+    calc(341px + (353 - 341) * ((100vw - 375px) / (1440 - 375))),
+    353px
+  );
+
+  --padding-inline-modal: clamp(
+    30px,
+    calc(40px + (30 - 40) * ((100vw - 375px) / (1440 - 375))),
+    40px
+  );
+
+  /* Font families */
+  --font-family-main: Inter, Arial, Verdana, sans-serif;
+  --font-family-accent: 'Press Start 2P', Copperplate, Papyrus, fantasy;
+
+  /* Font sizes */
+  --font-size-logo: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  --font-size-title: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+
+  /* Font weights */
+  --font-weight-card-title: 715;
+  --font-weight-card-text: 410;
+
+  /* Colors */
+  --color-primary: #fff;
+  --color-secondary: #000;
+  --color-heart-contour: #000;
+  --animation-fill-color: #f00;
+
+  /* Backgrounds */
+  --background-image-page:
+    repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #e7e7e7 0%, #e7e7e7 0.01%, #1a1a1a 100%);
+}
